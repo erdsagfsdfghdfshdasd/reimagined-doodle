@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "auctionsniper",
+  "version": "${version}",
+  "name": "Auction Sniper",
+  "description": "Client-side /ah sniper, price checker and auto flipper with HUD.",
+  "environment": "client",
+  "mixins": ["auctionsniper.mixins.json"],
+  "entrypoints": { "client": ["com.auctionsniper.AuctionSniperMod"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}

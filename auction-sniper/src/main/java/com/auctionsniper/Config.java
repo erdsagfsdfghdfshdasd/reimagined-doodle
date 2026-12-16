@@ -53,6 +53,8 @@ public class Config {
     public int minCommandGapMs = 2500;       // minimum time between any two commands sent by the mod
     public int maxCommandsPerMinute = 15;    // hard cap on commands per rolling minute
     public int liveHoldMs = 0;               // keep /ah open and rescan it this long before re-running the command (0 = off)
+    public boolean pageFlip = false;         // refresh by clicking next page / previous page (no commands needed)
+    public int prevPageSlot = 45;            // previous-page arrow slot (next-page arrow is nextPageSlot = 53)
     public int refreshSlot = -1;             // slot of the /ah refresh button (click instead of re-running /ah), -1 = off
     public int refreshesPerSearch = 20;      // clicks before re-running the search command
     public String spamWarnPattern = "(?i)spam|slow down|too fast|too quickly";

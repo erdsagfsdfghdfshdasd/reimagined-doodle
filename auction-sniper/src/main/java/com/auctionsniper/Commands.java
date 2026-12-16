@@ -116,6 +116,12 @@ public class Commands {
             AuctionSniperMod.cfg.externalAutoConfirm = BoolArgumentType.getBool(c, "on"); AuctionSniperMod.cfg.save(); msg(c, "Saved"); return 1; })));
         root.then(literal("live").then(argument("ms", IntegerArgumentType.integer(0, 120000)).executes(c -> {
             AuctionSniperMod.cfg.liveHoldMs = IntegerArgumentType.getInteger(c, "ms"); AuctionSniperMod.cfg.save(); msg(c, "Live hold saved (0 = off)"); return 1; })));
+        root.then(literal("pageflip").then(argument("on", BoolArgumentType.bool()).executes(c -> {
+            AuctionSniperMod.cfg.pageFlip = BoolArgumentType.getBool(c, "on"); AuctionSniperMod.cfg.save(); msg(c, AuctionSniperMod.cfg.pageFlip ? "Page-flip refresh ON" : "Page-flip refresh OFF"); return 1; })));
+        root.then(literal("prevslot").then(argument("slot", IntegerArgumentType.integer(0, 53)).executes(c -> {
+            AuctionSniperMod.cfg.prevPageSlot = IntegerArgumentType.getInteger(c, "slot"); AuctionSniperMod.cfg.save(); msg(c, "Previous-page slot saved"); return 1; })));
+        root.then(literal("refreshes").then(argument("n", IntegerArgumentType.integer(1, 500)).executes(c -> {
+            AuctionSniperMod.cfg.refreshesPerSearch = IntegerArgumentType.getInteger(c, "n"); AuctionSniperMod.cfg.save(); msg(c, "Refreshes per search saved"); return 1; })));
         root.then(literal("refreshslot").then(argument("slot", IntegerArgumentType.integer(-1, 53)).executes(c -> {
             AuctionSniperMod.cfg.refreshSlot = IntegerArgumentType.getInteger(c, "slot"); AuctionSniperMod.cfg.save(); msg(c, "Refresh slot saved (-1 = off)"); return 1; })));
         root.then(literal("cmdgap").then(argument("gapMs", IntegerArgumentType.integer(500))

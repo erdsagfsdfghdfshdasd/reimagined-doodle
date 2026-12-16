@@ -54,7 +54,7 @@ public class Sniper {
                 if (!allowCommand(now)) return;
                 mc.player.networkHandler.sendChatCommand(nextSearch());
                 noteCommand(now);
-                refreshCount = 0; refreshWaitUntil = 0; openedAt = now;
+                refreshCount = 0; refreshWaitUntil = 0; openedAt = now; onPage2 = false;
                 state = State.WAIT_AH; stateAt = now;
             }
             case WAIT_AH -> {
@@ -68,8 +68,10 @@ public class Sniper {
                         liveTarget = c.l.name + " @ " + Util.fmt(c.l.total);
                         mc.interactionManager.clickSlot(h.syncId, c.l.slot, 0, SlotActionType.PICKUP, mc.player);
                         sawConfirm = false; state = State.WAIT_CONFIRM; stateAt = now;
-                    } else if (cfg.refreshSlot >= 0 && refreshCount < cfg.refreshesPerSearch) {
-                        mc.interactionManager.clickSlot(h.syncId, cfg.refreshSlot, 0, SlotActionType.PICKUP, mc.player);
+                    } else if ((cfg.refreshSlot >= 0 || cfg.pageFlip) && refreshCount < cfg.refreshesPerSearch) {
+                        int slot = cfg.pageFlip ? (onPage2 ? cfg.prevPageSlot : cfg.nextPageSlot) : cfg.refreshSlot;
+                        if (cfg.pageFlip) onPage2 = !onPage2;
+                        mc.interactionManager.clickSlot(h.syncId, slot, 0, SlotActionType.PICKUP, mc.player);
                         refreshCount++;
                         refreshWaitUntil = now + cfg.scanIntervalMs + rnd.nextInt(Math.max(1, cfg.jitterMs + 1));
                         stateAt = now;
@@ -110,6 +112,7 @@ public class Sniper {
 
     long openedAt;
     boolean sawConfirm;
+    boolean onPage2;
     public String silentTitle = "";
 
     /** Called from the mixin: swallow the next container window only while we are waiting for our own /ah. */
